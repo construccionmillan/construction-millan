@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Millan | Seattle, WA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --g9: #052e16; --g8: #14532d; --g7: #166534;
+            --g6: #15803d; --g5: #16a34a; --g3: #4ade80;
+            --o7: #c2410c; --o6: #ea580c; --o5: #f97316; --o4: #fb923c;
+            --dark: #0f172a; --slate: #1e293b; --gray: #64748b;
+            --muted: #94a3b8; --border: #e2e8f0; --bg: #f8fafc; --white: #fff;
+        }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body { font-family:'Inter',sans-serif; color:var(--dark); overflow-x:hidden; background:var(--white); }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .reveal { opacity:0; transform:translateY(32px); transition:opacity .7s ease, transform .7s ease; }
+        .reveal.up  { transform:translateY(32px); }
+        .reveal.left{ transform:translateX(-32px); }
+        .reveal.right{transform:translateX(32px); }
+        .reveal.visible { opacity:1; transform:translate(0); }
+        .delay-1 { transition-delay:.1s; }
+        .delay-2 { transition-delay:.2s; }
+        .delay-3 { transition-delay:.3s; }
+        .delay-4 { transition-delay:.4s; }
+
+        /* ── NAV ── */
+        header {
+            position:fixed; top:0; width:100%; z-index:200;
+            background:rgba(5,46,22,0.96); backdrop-filter:blur(14px);
+            border-bottom:1px solid rgba(255,255,255,0.07);
+            transition:box-shadow .3s;
+        }
+        header.shadow { box-shadow:0 4px 40px rgba(0,0,0,0.35); }
+        nav {
+            max-width:1280px; margin:0 auto; padding:0 2rem;
+            display:flex; align-items:center; justify-content:space-between; height:68px;
+        }
+        .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+        .logo svg { width:38px; height:38px; flex-shrink:0; }
+        .logo-words { display:flex; flex-direction:column; }
+        .logo-name { font-size:.97rem; font-weight:800; color:#fff; letter-spacing:-.2px; line-height:1.1; }
+        .logo-sub  { font-size:.58rem; color:var(--g3); letter-spacing:1.5px; text-transform:uppercase; }
+
+        .nav-links { display:flex; align-items:center; gap:1.75rem; list-style:none; }
+        .nav-links a { color:rgba(255,255,255,.78); font-size:.88rem; font-weight:500; text-decoration:none; transition:color .2s; }
+        .nav-links a:hover { color:#fff; }
+        .nav-cta {
+            background:var(--o6) !important; color:#fff !important; padding:9px 22px !important;
+            border-radius:7px; font-weight:700 !important; letter-spacing:.2px;
+            box-shadow:0 2px 12px rgba(234,88,12,.35); transition:background .2s !important;
+        }
+        .nav-cta:hover { background:var(--o5) !important; }
+
+        /* hamburger */
+        .burger { display:none; flex-direction:column; justify-content:center; gap:5px; cursor:pointer; width:32px; height:32px; }
+        .burger span { width:100%; height:2px; background:#fff; border-radius:2px; transition:all .3s; transform-origin:center; }
+        .burger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity:0; transform:scaleX(0); }
+        .burger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+        /* mobile drawer */
+        .nav-drawer {
+            display:none; position:fixed; top:68px; left:0; right:0; bottom:0;
+            background:var(--g9); padding:2rem; flex-direction:column; gap:1.25rem;
+            overflow-y:auto; z-index:199;
+        }
+        .nav-drawer.open { display:flex; }
+        .nav-drawer a { color:rgba(255,255,255,.85); font-size:1.1rem; font-weight:600; text-decoration:none; padding:.75rem 0; border-bottom:1px solid rgba(255,255,255,.07); }
+        .nav-drawer .d-cta { background:var(--o6); color:#fff !important; border-radius:8px; text-align:center; padding:14px !important; border:none; margin-top:.5rem; }
+
+        /* ── STICKY QUOTE BAR ── */
+        .quote-bar {
+            position:fixed; bottom:0; left:0; right:0; z-index:150;
+            background:var(--o6); padding:12px 2rem;
+            display:flex; align-items:center; justify-content:center; gap:1rem;
+            transform:translateY(100%); transition:transform .4s ease;
+            box-shadow:0 -4px 30px rgba(234,88,12,.4);
+        }
+        .quote-bar.show { transform:translateY(0); }
+        .quote-bar p { color:#fff; font-size:.88rem; font-weight:600; }
+        .quote-bar a { background:#fff; color:var(--o6); padding:9px 24px; border-radius:6px; font-weight:800; font-size:.88rem; text-decoration:none; white-space:nowrap; transition:background .2s; }
+        .quote-bar a:hover { background:#fef3c7; }
+        .quote-bar .qb-close { background:none; border:none; color:rgba(255,255,255,.7); font-size:1.3rem; cursor:pointer; margin-left:.5rem; padding:0 4px; }
+
+        /* ── HERO ── */
+        .hero {
+            min-height:100vh;
+            background:linear-gradient(to bottom right, rgba(5,46,22,.88) 0%, rgba(20,83,45,.75) 50%, rgba(194,65,12,.6) 100%),
+                        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800&q=80') center/cover no-repeat fixed;
+            display:flex; align-items:center;
+            padding:120px 2rem 80px;
+        }
+        .hero-inner { max-width:1280px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 420px; gap:4rem; align-items:center; }
+        .hero-left {}
+        .hero-pill {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+            color:#fff; padding:6px 14px; border-radius:99px;
+            font-size:.72rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+            margin-bottom:1.5rem; backdrop-filter:blur(6px);
+        }
+        .hero-pill .dot { width:7px; height:7px; background:var(--g3); border-radius:50%; animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+        .hero h1 { font-size:clamp(2.6rem,5.5vw,4.8rem); font-weight:900; color:#fff; line-height:1.05; letter-spacing:-2px; margin-bottom:1.5rem; }
+        .hero h1 em { font-style:normal; color:var(--o4); }
+        .hero-desc { font-size:1.1rem; color:rgba(255,255,255,.82); line-height:1.75; margin-bottom:2rem; max-width:500px; }
+        .hero-btns { display:flex; gap:.75rem; flex-wrap:wrap; margin-bottom:3rem; }
+        .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 28px; border-radius:8px; font-size:.92rem; font-weight:700; text-decoration:none; transition:all .25s; }
+        .btn-orange { background:var(--o6); color:#fff; box-shadow:0 4px 20px rgba(234,88,12,.4); }
+        .btn-orange:hover { background:var(--o5); transform:translateY(-2px); box-shadow:0 8px 32px rgba(234,88,12,.55); }
+        .btn-white  { background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,255,255,.4); backdrop-filter:blur(4px); }
+        .btn-white:hover  { background:rgba(255,255,255,.22); border-color:#fff; }
+
+        .hero-stats { display:flex; gap:2rem; flex-wrap:wrap; }
+        .hstat { }
+        .hstat-n { font-size:2rem; font-weight:900; color:#fff; letter-spacing:-1px; }
+        .hstat-l { font-size:.72rem; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.5px; }
+        .hstat-sep { width:1px; background:rgba(255,255,255,.15); align-self:stretch; }
+
+        /* hero card */
+        .hero-card {
+            background:rgba(255,255,255,.1); backdrop-filter:blur(20px);
+            border:1px solid rgba(255,255,255,.18); border-radius:20px;
+            padding:2rem; color:#fff;
+        }
+        .hero-card h3 { font-size:1rem; font-weight:800; margin-bottom:1.25rem; }
+        .hc-row { display:flex; align-items:center; gap:.75rem; padding:.75rem 0; border-bottom:1px solid rgba(255,255,255,.1); }
+        .hc-row:last-child { border-bottom:none; }
+        .hc-icon { font-size:1.4rem; width:38px; text-align:center; flex-shrink:0; }
+        .hc-text strong { font-size:.88rem; display:block; }
+        .hc-text span   { font-size:.75rem; color:rgba(255,255,255,.65); }
+        .hc-cta {
+            display:block; text-align:center; margin-top:1.5rem;
+            background:var(--o6); color:#fff; padding:13px; border-radius:8px;
+            font-weight:800; text-decoration:none; font-size:.9rem;
+            transition:background .2s;
+        }
+        .hc-cta:hover { background:var(--o5); }
+
+        /* ── TRUST STRIP ── */
+        .trust-strip { background:var(--g8); padding:20px 2rem; }
+        .trust-inner { max-width:1280px; margin:0 auto; display:flex; align-items:center; justify-content:center; gap:3rem; flex-wrap:wrap; }
+        .trust-item { display:flex; align-items:center; gap:.6rem; color:rgba(255,255,255,.85); font-size:.82rem; font-weight:600; }
+        .trust-item .ti { font-size:1.1rem; }
+
+        /* ── SHARED ── */
+        section { padding:96px 2rem; }
+        .wrap { max-width:1280px; margin:0 auto; }
+        .sh { text-align:center; margin-bottom:3.5rem; }
+        .stag { display:inline-block; color:var(--g6); font-size:.72rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:.6rem; }
+        .sh h2 { font-size:clamp(2rem,4vw,3rem); font-weight:900; letter-spacing:-1px; margin-bottom:.8rem; }
+        .sh p  { color:var(--gray); font-size:1rem; max-width:500px; margin:0 auto; }
+        .bar   { width:48px; height:4px; background:linear-gradient(90deg,var(--g6),var(--o5)); margin:.9rem auto 0; border-radius:2px; }
+
+        /* ── SERVICES ── */
+        .services { background:var(--bg); }
+        .svc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; }
+        .svc-card {
+            background:#fff; border-radius:16px; overflow:hidden;
+            border:1px solid var(--border);
+            box-shadow:0 2px 8px rgba(0,0,0,.04);
+            transition:all .3s; cursor:default;
+        }
+        .svc-card:hover { transform:translateY(-6px); box-shadow:0 16px 48px rgba(0,0,0,.1); border-color:var(--g3); }
+        .svc-thumb {
+            height:190px; display:flex; align-items:center; justify-content:center;
+            font-size:4rem; position:relative; overflow:hidden;
+        }
+        .svc-thumb::after {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(transparent 50%, rgba(0,0,0,.25));
+        }
+        .svc-badge {
+            position:absolute; top:12px; left:12px;
+            background:rgba(255,255,255,.15); backdrop-filter:blur(6px);
+            border:1px solid rgba(255,255,255,.25); color:#fff;
+            font-size:.65rem; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+            padding:4px 10px; border-radius:99px; z-index:1;
+        }
+        .svc-body { padding:1.5rem; }
+        .svc-body h3 { font-size:1.05rem; font-weight:800; margin-bottom:.5rem; letter-spacing:-.3px; }
+        .svc-body p  { color:var(--gray); font-size:.875rem; line-height:1.65; margin-bottom:1rem; }
+        .svc-link { color:var(--g6); font-size:.82rem; font-weight:700; text-decoration:none; display:inline-flex; align-items:center; gap:4px; }
+        .svc-link:hover { color:var(--g5); }
+
+        /* ── PORTFOLIO ── */
+        .portfolio { background:#fff; }
+        .port-tabs { display:flex; justify-content:center; gap:.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+        .pt {
+            padding:9px 20px; border-radius:7px;
+            border:1.5px solid var(--border); background:#fff;
+            color:var(--gray); font-size:.83rem; font-weight:700;
+            cursor:pointer; transition:all .2s; font-family:inherit;
+        }
+        .pt:hover { border-color:var(--g6); color:var(--g7); }
+        .pt.on { background:var(--g8); border-color:var(--g8); color:#fff; }
+
+        .port-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+        .port-item {
+            border-radius:12px; overflow:hidden; position:relative;
+            cursor:pointer; transition:transform .3s;
+            aspect-ratio:4/3;
+        }
+        .port-item.tall { grid-row:span 2; aspect-ratio:unset; }
+        .port-item:hover { transform:scale(1.025); z-index:2; }
+        .port-item img { width:100%; height:100%; object-fit:cover; display:block; }
+        .port-ph {
+            width:100%; height:100%;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            color:rgba(255,255,255,.7); font-size:.78rem; text-align:center; gap:.4rem;
+        }
+        .port-ph .big { font-size:3rem; opacity:.5; }
+        .port-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(transparent 40%, rgba(0,0,0,.75));
+            opacity:0; transition:opacity .3s;
+            display:flex; align-items:flex-end; padding:1rem;
+        }
+        .port-item:hover .port-overlay { opacity:1; }
+        .port-label strong { color:#fff; font-size:.88rem; font-weight:700; display:block; }
+        .port-label span   { color:rgba(255,255,255,.7); font-size:.72rem; }
+        .port-zoom { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:1.5rem; opacity:0; transition:opacity .3s; }
+        .port-item:hover .port-zoom { opacity:1; }
+
+        /* lightbox */
+        .lb { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:500; display:none; align-items:center; justify-content:center; padding:2rem; }
+        .lb.open { display:flex; }
+        .lb-img { max-width:90vw; max-height:85vh; border-radius:12px; object-fit:contain; }
+        .lb-ph { width:min(700px,90vw); aspect-ratio:4/3; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:6rem; }
+        .lb-close { position:absolute; top:1.5rem; right:1.5rem; background:rgba(255,255,255,.15); border:none; color:#fff; font-size:1.5rem; width:44px; height:44px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
+        .lb-close:hover { background:rgba(255,255,255,.25); }
+
+        /* ── NUMBERS ── */
+        .numbers { background:linear-gradient(135deg,var(--g8),var(--g7)); padding:64px 2rem; }
+        .num-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; }
+        .num-item { text-align:center; padding:1.5rem; }
+        .num-n { font-size:3rem; font-weight:900; color:#fff; letter-spacing:-1.5px; }
+        .num-l { font-size:.72rem; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+
+        /* ── ABOUT ── */
+        .about { background:var(--bg); }
+        .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+        .about-visual { position:relative; }
+        .about-main-img {
+            width:100%; border-radius:20px; aspect-ratio:4/3; overflow:hidden;
+            background:linear-gradient(135deg,var(--g8),var(--g6));
+            display:flex; align-items:center; justify-content:center; font-size:6rem;
+            box-shadow:0 24px 80px rgba(0,0,0,.15);
+        }
+        .about-mini {
+            position:absolute; bottom:-1.5rem; right:-1.5rem;
+            background:#fff; border-radius:14px; padding:1.25rem 1.5rem;
+            box-shadow:0 12px 40px rgba(0,0,0,.12);
+            text-align:center;
+        }
+        .about-mini-n { font-size:2rem; font-weight:900; color:var(--o6); letter-spacing:-1px; }
+        .about-mini-l { font-size:.68rem; color:var(--gray); text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+        .about-mini-2 {
+            position:absolute; top:-1rem; left:-1rem;
+            background:var(--o6); border-radius:12px; padding:1rem 1.25rem;
+            color:#fff; box-shadow:0 8px 24px rgba(234,88,12,.4);
+            text-align:center;
+        }
+        .about-mini-2 .am2n { font-size:1.5rem; font-weight:900; }
+        .about-mini-2 .am2l { font-size:.65rem; opacity:.85; letter-spacing:.5px; }
+
+        .about-text .stag { display:block; margin-bottom:.5rem; text-align:left; }
+        .about-text h2 { font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:900; letter-spacing:-.8px; margin-bottom:1rem; }
+        .about-text p  { color:var(--gray); line-height:1.8; margin-bottom:.9rem; }
+        .checks { list-style:none; display:flex; flex-direction:column; gap:.6rem; margin-top:1.25rem; }
+        .checks li { display:flex; align-items:center; gap:10px; font-size:.88rem; font-weight:600; color:var(--slate); }
+        .checks li::before {
+            content:''; width:20px; height:20px; border-radius:50%; flex-shrink:0;
+            background:var(--g6); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+            background-size:12px; background-repeat:no-repeat; background-position:center;
+        }
+
+        /* ── PROCESS ── */
+        .process { background:#fff; }
+        .proc-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; position:relative; }
+        .proc-grid::before {
+            content:''; position:absolute; top:25px; left:12.5%; right:12.5%; height:2px;
+            background:linear-gradient(90deg,var(--g6),var(--o5));
+            z-index:0;
+        }
+        .proc-step { text-align:center; padding:1.5rem 1rem; position:relative; z-index:1; }
+        .proc-num {
+            width:50px; height:50px; border-radius:14px; margin:0 auto 1rem;
+            background:linear-gradient(135deg,var(--g8),var(--g5));
+            color:#fff; font-size:1.2rem; font-weight:900;
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 4px 16px rgba(20,83,45,.35);
+        }
+        .proc-step h3 { font-size:.95rem; font-weight:800; margin-bottom:.4rem; }
+        .proc-step p  { color:var(--gray); font-size:.82rem; line-height:1.6; }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials { background:var(--bg); }
+        .testi-overview { display:flex; align-items:center; justify-content:center; gap:2rem; margin-bottom:3rem; flex-wrap:wrap; }
+        .tov-big { font-size:4rem; font-weight:900; color:var(--dark); letter-spacing:-2px; }
+        .tov-stars { color:#f59e0b; font-size:1.5rem; letter-spacing:2px; }
+        .tov-sub  { font-size:.82rem; color:var(--gray); }
+        .tov-sep  { width:1px; height:60px; background:var(--border); }
+        .tov-right .tov-n { font-size:1.5rem; font-weight:800; }
+
+        .testi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+        .testi-card {
+            background:#fff; border-radius:16px; padding:1.75rem;
+            border:1px solid var(--border);
+            box-shadow:0 2px 8px rgba(0,0,0,.04);
+            position:relative; overflow:hidden;
+        }
+        .testi-card::before { content:'"'; position:absolute; top:-10px; right:20px; font-size:8rem; color:var(--g3); font-family:Georgia,serif; opacity:.15; line-height:1; }
+        .stars { color:#f59e0b; font-size:.9rem; letter-spacing:2px; margin-bottom:1rem; }
+        .testi-card p { color:var(--slate); font-size:.9rem; line-height:1.72; margin-bottom:1.25rem; }
+        .testi-author { display:flex; align-items:center; gap:.75rem; }
+        .testi-av { width:42px; height:42px; border-radius:50%; flex-shrink:0; background:linear-gradient(135deg,var(--g7),var(--o6)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:.9rem; }
+        .testi-name { font-weight:700; font-size:.87rem; }
+        .testi-loc  { font-size:.75rem; color:var(--muted); }
+
+        /* ── CONTACT ── */
+        .contact { background:var(--dark); }
+        .contact .stag { color:var(--g3); }
+        .contact .sh h2 { color:#fff; }
+        .contact .sh p  { color:var(--muted); }
+        .contact .bar   { background:linear-gradient(90deg,var(--g3),var(--o4)); }
+
+        .contact-grid { display:grid; grid-template-columns:1fr 480px; gap:4rem; align-items:start; }
+
+        .cinfo-block { display:flex; flex-direction:column; gap:1.5rem; }
+        .wa-big {
+            display:flex; align-items:center; gap:14px;
+            background:#25d366; color:#fff; padding:18px 24px; border-radius:12px;
+            text-decoration:none; font-weight:800; transition:all .3s;
+            box-shadow:0 4px 20px rgba(37,211,102,.3);
+        }
+        .wa-big:hover { background:#22c55e; transform:translateY(-2px); box-shadow:0 8px 32px rgba(37,211,102,.45); }
+        .wa-big .wa-ico { font-size:2rem; flex-shrink:0; }
+        .wa-big-text small { font-size:.68rem; opacity:.8; letter-spacing:.5px; text-transform:uppercase; display:block; }
+        .wa-big-text strong { font-size:1rem; }
+
+        .ci-list { display:flex; flex-direction:column; gap:1rem; }
+        .ci { display:flex; align-items:center; gap:1rem; }
+        .ci-ico { width:46px; height:46px; border-radius:11px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+        .ci-lbl { font-size:.68rem; color:var(--muted); text-transform:uppercase; letter-spacing:.5px; font-weight:600; }
+        .ci-val { font-size:.92rem; font-weight:700; color:#fff; text-decoration:none; display:block; }
+        .ci-val:hover { color:var(--g3); }
+
+        .socials { display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.5rem; }
+        .soc { display:flex; align-items:center; gap:6px; padding:10px 18px; border-radius:8px; text-decoration:none; font-size:.83rem; font-weight:700; transition:all .2s; }
+        .soc.ig { background:linear-gradient(135deg,#f09433,#dc2743,#bc1888); color:#fff; }
+        .soc.fb { background:#1877f2; color:#fff; }
+        .soc:hover { transform:translateY(-2px); opacity:.9; }
+
+        .cform { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); padding:2.5rem; border-radius:20px; }
+        .cform h3 { font-size:1.15rem; font-weight:800; color:#fff; margin-bottom:1.75rem; }
+        .fg { margin-bottom:1.1rem; }
+        .fg label { display:block; font-size:.72rem; font-weight:700; color:var(--muted); margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.5px; }
+        .fg input, .fg textarea, .fg select {
+            width:100%; padding:12px 14px; border:1.5px solid rgba(255,255,255,.12); border-radius:8px;
+            font-size:.9rem; font-family:inherit; color:#fff;
+            background:rgba(255,255,255,.06); outline:none; transition:border-color .2s;
+        }
+        .fg input::placeholder, .fg textarea::placeholder { color:rgba(255,255,255,.3); }
+        .fg select { color:rgba(255,255,255,.7); }
+        .fg select option { background:var(--slate); color:#fff; }
+        .fg input:focus, .fg textarea:focus, .fg select:focus { border-color:var(--g3); }
+        .fg textarea { resize:vertical; min-height:110px; }
+        .form-btn { width:100%; background:var(--o6); color:#fff; padding:14px; border:none; border-radius:8px; font-size:.95rem; font-weight:800; cursor:pointer; transition:all .3s; font-family:inherit; }
+        .form-btn:hover { background:var(--o5); transform:translateY(-1px); }
+
+        /* ── FOOTER ── */
+        footer { background:var(--g9); color:rgba(255,255,255,.5); }
+        .foot-top { max-width:1280px; margin:0 auto; padding:4rem 2rem 3rem; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:3rem; }
+        .foot-brand .brand-logo { display:flex; align-items:center; gap:10px; margin-bottom:1rem; }
+        .foot-brand .brand-logo svg { width:34px; height:34px; }
+        .foot-brand .bn { font-size:1rem; font-weight:800; color:#fff; }
+        .foot-brand p { font-size:.83rem; line-height:1.75; max-width:240px; }
+        .foot-col h4 { color:rgba(255,255,255,.6); font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:1rem; }
+        .foot-col ul { list-style:none; display:flex; flex-direction:column; gap:.6rem; }
+        .foot-col a { color:rgba(255,255,255,.5); text-decoration:none; font-size:.83rem; transition:color .2s; }
+        .foot-col a:hover { color:#fff; }
+        .foot-bottom { max-width:1280px; margin:0 auto; padding:1.5rem 2rem; border-top:1px solid rgba(255,255,255,.07); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; font-size:.78rem; }
+
+        /* ── FLOAT WA ── */
+        .fwa { position:fixed; bottom:1.75rem; right:1.75rem; width:56px; height:56px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; font-size:1.6rem; text-decoration:none; z-index:100; box-shadow:0 4px 20px rgba(37,211,102,.5); transition:all .3s; }
+        .fwa:hover { transform:scale(1.12); box-shadow:0 8px 32px rgba(37,211,102,.65); }
+
+        /* back to top */
+        .btt { position:fixed; bottom:1.75rem; left:1.75rem; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.15); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1rem; cursor:pointer; z-index:100; opacity:0; transition:all .3s; text-decoration:none; }
+        .btt.show { opacity:1; }
+        .btt:hover { background:var(--g7); }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:1024px) {
+            .hero-inner { grid-template-columns:1fr; }
+            .hero-card { display:none; }
+            .foot-top { grid-template-columns:1fr 1fr; }
+            .proc-grid { grid-template-columns:repeat(2,1fr); }
+            .proc-grid::before { display:none; }
+        }
+        @media(max-width:768px) {
+            .nav-links { display:none; }
+            .burger { display:flex; }
+            .about-grid, .contact-grid { grid-template-columns:1fr; }
+            .about-mini, .about-mini-2 { display:none; }
+            .port-grid { grid-template-columns:repeat(2,1fr); }
+            .port-item.tall { grid-row:span 1; aspect-ratio:4/3; }
+            .tov-sep { display:none; }
+            .quote-bar p { display:none; }
+        }
+        @media(max-width:480px) {
+            .port-grid { grid-template-columns:1fr; }
+            .foot-top { grid-template-columns:1fr; }
+            .hero h1 { font-size:2.4rem; }
+            .proc-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<header id="hdr">
+    <nav>
+        <a href="#top" class="logo">
+            <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="38" height="38" rx="9" fill="url(#lg)"/>
+                <path d="M19 8L7 18h4v12h6v-7h4v7h6V18h4L19 8z" fill="white" opacity=".95"/>
+                <path d="M22 26v-4a3 3 0 00-6 0v4" fill="none" stroke="white" stroke-width="1.5" opacity=".6"/>
+                <circle cx="26" cy="14" r="4" fill="#4ade80" opacity=".9"/>
+                <path d="M26 12v4M24 14h4" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+                <defs>
+                    <linearGradient id="lg" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#166534"/><stop offset="1" stop-color="#ea580c"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="logo-words">
+                <span class="logo-name">Construction Millan</span>
+                <span class="logo-sub">Seattle, Washington</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact" class="nav-cta">Free Quote</a></li>
+        </ul>
+        <div class="burger" id="brg" onclick="toggleNav()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+</header>
+
+<!-- mobile drawer -->
+<div class="nav-drawer" id="drawer">
+    <a href="#services" onclick="closeNav()">Services</a>
+    <a href="#portfolio" onclick="closeNav()">Portfolio</a>
+    <a href="#about" onclick="closeNav()">About Us</a>
+    <a href="#testimonials" onclick="closeNav()">Reviews</a>
+    <a href="#contact" class="d-cta" onclick="closeNav()">Get a Free Quote →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="top">
+    <div class="hero-inner">
+        <div class="hero-left">
+            <div class="hero-pill"><span class="dot"></span> Now serving Seattle &amp; surrounding areas</div>
+            <h1>Building <em>Dreams</em>,<br>Perfecting Spaces</h1>
+            <p class="hero-desc">From lush garden transformations to full-scale interior and exterior remodels — Construction Millan delivers quality craftsmanship on every project.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn btn-orange">Get a Free Quote →</a>
+                <a href="#portfolio" class="btn btn-white">See Our Work</a>
+            </div>
+            <div class="hero-stats">
+                <div class="hstat"><div class="hstat-n" data-count="200">0</div><div class="hstat-l">Projects done</div></div>
+                <div class="hstat-sep"></div>
+                <div class="hstat"><div class="hstat-n" data-count="100">0</div><div class="hstat-l">% Satisfaction</div></div>
+                <div class="hstat-sep"></div>
+                <div class="hstat"><div class="hstat-n">5 ★</div><div class="hstat-l">Avg. rating</div></div>
+                <div class="hstat-sep"></div>
+                <div class="hstat"><div class="hstat-n">24h</div><div class="hstat-l">Response time</div></div>
+            </div>
+        </div>
+        <div class="hero-card">
+            <h3>Why Clients Choose Us</h3>
+            <div class="hc-row">
+                <div class="hc-icon">🏆</div>
+                <div class="hc-text"><strong>Quality Guaranteed</strong><span>We don't leave until you're 100% satisfied</span></div>
+            </div>
+            <div class="hc-row">
+                <div class="hc-icon">💰</div>
+                <div class="hc-text"><strong>Fair Pricing</strong><span>Transparent quotes, no hidden fees</span></div>
+            </div>
+            <div class="hc-row">
+                <div class="hc-icon">⏱️</div>
+                <div class="hc-text"><strong>Always On Time</strong><span>Deadlines we promise, deadlines we keep</span></div>
+            </div>
+            <div class="hc-row">
+                <div class="hc-icon">🤝</div>
+                <div class="hc-text"><strong>Locally Trusted</strong><span>Family-owned, Seattle-based for years</span></div>
+            </div>
+            <a href="https://wa.me/14257897958" class="hc-cta" target="_blank">💬 Message Us on WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<!-- trust strip -->
+<div class="trust-strip">
+    <div class="trust-inner">
+        <div class="trust-item"><span class="ti">✅</span> Licensed &amp; Insured</div>
+        <div class="trust-item"><span class="ti">⭐</span> 5-Star Rated</div>
+        <div class="trust-item"><span class="ti">🌿</span> Eco-Friendly Practices</div>
+        <div class="trust-item"><span class="ti">📋</span> Free Estimates</div>
+        <div class="trust-item"><span class="ti">📍</span> Seattle &amp; Surrounding Areas</div>
+    </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+    <div class="wrap">
+        <div class="sh reveal">
+            <div class="stag">What We Do</div>
+            <h2>Our Services</h2>
+            <p>Four core services, one trusted team. We handle every project with the same attention to detail.</p>
+            <div class="bar"></div>
+        </div>
+        <div class="svc-grid">
+            <div class="svc-card reveal delay-1">
+                <div class="svc-thumb" style="background:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80') center/cover;">
+                    <span class="svc-badge">Outdoor</span>
+                </div>
+                <div class="svc-body">
+                    <h3>Complete Landscaping</h3>
+                    <p>Garden design, lawn care, pruning, planting, irrigation, and full seasonal cleanups. We transform any outdoor space into something beautiful.</p>
+                    <a href="#contact" class="svc-link">Get a quote →</a>
+                </div>
+            </div>
+            <div class="svc-card reveal delay-2">
+                <div class="svc-thumb" style="background:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80') center/cover;">
+                    <span class="svc-badge">Indoor / Outdoor</span>
+                </div>
+                <div class="svc-body">
+                    <h3>Complete Cleaning</h3>
+                    <p>Deep cleans, move-in/move-out, post-construction cleanup, and regular residential or commercial maintenance — all done right.</p>
+                    <a href="#contact" class="svc-link">Get a quote →</a>
+                </div>
+            </div>
+            <div class="svc-card reveal delay-3">
+                <div class="svc-thumb" style="background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80') center/cover;">
+                    <span class="svc-badge">New Build</span>
+                </div>
+                <div class="svc-body">
+                    <h3>Construction</h3>
+                    <p>New builds from the ground up. Foundation, framing, roofing, and every finish — each phase handled with precision and care.</p>
+                    <a href="#contact" class="svc-link">Get a quote →</a>
+                </div>
+            </div>
+            <div class="svc-card reveal delay-4">
+                <div class="svc-thumb" style="background:url('https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=80') center/cover;">
+                    <span class="svc-badge">Interior &amp; Exterior</span>
+                </div>
+                <div class="svc-body">
+                    <h3>Remodeling</h3>
+                    <p>Kitchens, bathrooms, living areas, decks, facades, and more. We bring your vision to life — inside and out.</p>
+                    <a href="#contact" class="svc-link">Get a quote →</a>
+                </div>
+            </div>
+            <div class="svc-card reveal delay-1">
+                <div class="svc-thumb" style="background:url('https://images.unsplash.com/photo-1564767655658-4e5b54858b5c?w=600&q=80') center/cover;">
+                    <span class="svc-badge">Fencing</span>
+                </div>
+                <div class="svc-body">
+                    <h3>Fences &amp; Gates</h3>
+                    <p>Wood, cedar, vinyl, and custom fences. Privacy fences, garden fences, gates, and repairs — installed clean and built to last.</p>
+                    <a href="#contact" class="svc-link">Get a quote →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PORTFOLIO ── -->
+<section class="portfolio" id="portfolio">
+    <div class="wrap">
+        <div class="sh reveal">
+            <div class="stag">Our Work</div>
+            <h2>Project Portfolio</h2>
+            <p>Browse real projects we've completed across Seattle and the surrounding area.</p>
+            <div class="bar"></div>
+        </div>
+        <div class="port-tabs">
+            <button class="pt on"  onclick="fp(this,'all')">All</button>
+            <button class="pt" onclick="fp(this,'land')">Landscaping</button>
+            <button class="pt" onclick="fp(this,'fence')">Fences</button>
+            <button class="pt" onclick="fp(this,'clean')">Cleaning</button>
+            <button class="pt" onclick="fp(this,'build')">Construction</button>
+            <button class="pt" onclick="fp(this,'remo')">Remodeling</button>
+        </div>
+        <div class="port-grid" id="pg">
+            <!-- LANDSCAPING -->
+            <div class="port-item tall reveal" data-c="land" onclick="openLb(this)" data-label="Lawn Care" data-loc="Seattle, WA">
+                <img src="images/1A20F782-A9CE-4B57-BA61-57EA8FB3F36E.jpeg" alt="Lawn Care">
+                <div class="port-overlay"><div class="port-label"><strong>Backyard Landscaping</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <!-- more LANDSCAPING -->
+            <div class="port-item reveal delay-1" data-c="land" onclick="openLb(this)" data-label="Lawn Mowing & Edging" data-loc="Seattle, WA">
+                <img src="images/a553dc09-df84-4727-9725-afb2a715f9c3.jpeg" alt="Lawn Mowing">
+                <div class="port-overlay"><div class="port-label"><strong>Lawn Mowing &amp; Edging</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="land" onclick="openLb(this)" data-label="Lawn Equipment & Tools" data-loc="Seattle, WA">
+                <img src="images/88555348-d366-45df-aac1-22d17b7798eb.jpeg" alt="Lawn Equipment">
+                <div class="port-overlay"><div class="port-label"><strong>Professional Equipment</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+
+            <!-- FENCES -->
+            <div class="port-item tall reveal" data-c="fence" onclick="openLb(this)" data-label="Cedar Wood Fence" data-loc="Seattle, WA">
+                <img src="images/fence/fence-1.jpg" alt="Cedar Wood Fence">
+                <div class="port-overlay"><div class="port-label"><strong>Cedar Wood Fence</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="fence" onclick="openLb(this)" data-label="Backyard Privacy Fence" data-loc="Seattle, WA">
+                <img src="images/4f4fa0a3-f429-43df-aee0-2fb3d75f1c89.jpeg" alt="Privacy Fence">
+                <div class="port-overlay"><div class="port-label"><strong>Backyard Privacy Fence</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="fence" onclick="openLb(this)" data-label="Wood Privacy Fence" data-loc="Kirkland, WA">
+                <img src="images/f3227690-d00b-4d10-8ea3-8ccf4f2b324c.jpeg" alt="Wood Fence">
+                <div class="port-overlay"><div class="port-label"><strong>Wood Privacy Fence</strong><span>Kirkland, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+
+            <!-- CLEANING -->
+            <div class="port-item tall reveal" data-c="clean" onclick="openLb(this)" data-label="Roof Cleaning — Before & After" data-loc="Seattle, WA">
+                <img src="images/933f6686-0874-44fd-b899-cfb573750cc3.jpeg" alt="Roof Cleaning Before After">
+                <div class="port-overlay"><div class="port-label"><strong>Roof Cleaning — Before &amp; After</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="clean" onclick="openLb(this)" data-label="Gutter Cleaning" data-loc="Bellevue, WA">
+                <img src="images/5af8985a-64c3-48a4-b06b-3b50e0af8e73.jpeg" alt="Gutter Cleaning">
+                <div class="port-overlay"><div class="port-label"><strong>Gutter Cleaning</strong><span>Bellevue, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="clean" onclick="openLb(this)" data-label="Flat Roof Restoration" data-loc="Renton, WA">
+                <img src="images/be21d2e6-94a1-40b3-ac6c-70c931e0cbf9.jpeg" alt="Flat Roof">
+                <div class="port-overlay"><div class="port-label"><strong>Flat Roof Restoration</strong><span>Renton, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+
+            <!-- CONSTRUCTION -->
+            <div class="port-item tall reveal" data-c="build" onclick="openLb(this)" data-label="Roof Framing" data-loc="Seattle, WA">
+                <img src="images/46f2238d-5c78-4950-9ae7-e830725c421e.jpeg" alt="Roof Framing">
+                <div class="port-overlay"><div class="port-label"><strong>Roof Framing</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="build" onclick="openLb(this)" data-label="Pool & Patio Stonework" data-loc="Bellevue, WA">
+                <img src="images/d5114af3-7f4f-442f-8cd4-3e822812f7a2.jpeg" alt="Pool Stonework">
+                <div class="port-overlay"><div class="port-label"><strong>Pool &amp; Patio Stonework</strong><span>Bellevue, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="build" onclick="openLb(this)" data-label="Roof Waterproofing" data-loc="Kirkland, WA">
+                <img src="images/2a02cf6b-894f-4426-8fe5-78c0a329051e.jpeg" alt="Roof Waterproofing">
+                <div class="port-overlay"><div class="port-label"><strong>Roof Waterproofing</strong><span>Kirkland, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-3" data-c="build" onclick="openLb(this)" data-label="Retaining Wall" data-loc="Renton, WA">
+                <img src="images/7b8c564a-e556-4265-89ad-a1634ed24d8f.jpeg" alt="Retaining Wall">
+                <div class="port-overlay"><div class="port-label"><strong>Retaining Wall</strong><span>Renton, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal" data-c="build" onclick="openLb(this)" data-label="Paver Installation" data-loc="Bothell, WA">
+                <img src="images/IMG_3652.jpeg" alt="Paver Installation">
+                <div class="port-overlay"><div class="port-label"><strong>Paver Installation</strong><span>Bothell, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="build" onclick="openLb(this)" data-label="Concrete Work" data-loc="Seattle, WA">
+                <img src="images/IMG_3653.jpeg" alt="Concrete Work">
+                <div class="port-overlay"><div class="port-label"><strong>Concrete Work</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+
+            <!-- REMODELING -->
+            <div class="port-item tall reveal" data-c="remo" onclick="openLb(this)" data-label="Custom Entertainment Wall" data-loc="Seattle, WA">
+                <img src="images/IMG_3123.jpeg" alt="Entertainment Wall">
+                <div class="port-overlay"><div class="port-label"><strong>Custom Entertainment Wall</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="remo" onclick="openLb(this)" data-label="Modern TV Wall Unit" data-loc="Bellevue, WA">
+                <img src="images/IMG_3124.jpeg" alt="TV Wall Unit">
+                <div class="port-overlay"><div class="port-label"><strong>Modern TV Wall Unit</strong><span>Bellevue, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="remo" onclick="openLb(this)" data-label="Interior Remodel" data-loc="Kirkland, WA">
+                <img src="images/IMG_3125.jpeg" alt="Interior Remodel">
+                <div class="port-overlay"><div class="port-label"><strong>Interior Remodel</strong><span>Kirkland, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-3" data-c="remo" onclick="openLb(this)" data-label="Custom Built-In Shelving" data-loc="Redmond, WA">
+                <img src="images/IMG_3128.jpeg" alt="Built-In Shelving">
+                <div class="port-overlay"><div class="port-label"><strong>Custom Built-In Shelving</strong><span>Redmond, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal" data-c="remo" onclick="openLb(this)" data-label="Bathroom Tile Work" data-loc="Seattle, WA">
+                <img src="images/96fe1124-d96a-4e0e-a9ee-f1be22e97706.jpeg" alt="Bathroom Tile">
+                <div class="port-overlay"><div class="port-label"><strong>Bathroom Tile Work</strong><span>Seattle, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-1" data-c="remo" onclick="openLb(this)" data-label="Herringbone Floor Tile" data-loc="Bothell, WA">
+                <img src="images/edee9eb3-8149-41f9-9e3f-483b31ecc56a.jpeg" alt="Floor Tile">
+                <div class="port-overlay"><div class="port-label"><strong>Herringbone Floor Tile</strong><span>Bothell, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+            <div class="port-item reveal delay-2" data-c="remo" onclick="openLb(this)" data-label="Drywall & Interior Build" data-loc="Renton, WA">
+                <img src="images/IMG_3127.jpeg" alt="Drywall Interior">
+                <div class="port-overlay"><div class="port-label"><strong>Drywall &amp; Interior Build</strong><span>Renton, WA</span></div></div>
+                <div class="port-zoom">🔍</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- lightbox -->
+<div class="lb" id="lb" onclick="closeLb(event)">
+    <button class="lb-close" onclick="closeLb()">✕</button>
+    <div class="lb-ph" id="lbContent"></div>
+</div>
+
+<!-- ── NUMBERS ── -->
+<div class="numbers">
+    <div class="num-grid">
+        <div class="num-item reveal"><div class="num-n" data-count="200">0</div><div class="num-l">Projects Completed</div></div>
+        <div class="num-item reveal delay-1"><div class="num-n" data-count="100">0</div><div class="num-l">% Satisfaction Rate</div></div>
+        <div class="num-item reveal delay-2"><div class="num-n">5 ★</div><div class="num-l">Average Rating</div></div>
+        <div class="num-item reveal delay-3"><div class="num-n" data-count="4">0</div><div class="num-l">Core Services</div></div>
+        <div class="num-item reveal delay-4"><div class="num-n">24h</div><div class="num-l">Response Time</div></div>
+    </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="about">
+    <div class="wrap">
+        <div class="about-grid">
+            <div class="about-visual reveal left">
+                <div class="about-main-img" style="background:url('https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80') center/cover;font-size:0;"></div>
+                <div class="about-mini">
+                    <div class="about-mini-n">10+</div>
+                    <div class="about-mini-l">Years of<br>Experience</div>
+                </div>
+                <div class="about-mini-2">
+                    <div class="am2n">200+</div>
+                    <div class="am2l">Happy<br>Clients</div>
+                </div>
+            </div>
+            <div class="about-text reveal right">
+                <div class="stag">About Us</div>
+                <h2>Seattle's Trusted Construction &amp; Landscaping Team</h2>
+                <p>Construction Millan is a family-owned business proudly serving Seattle, Washington and the surrounding areas. We bring the same passion and work ethic to every project — whether it's a freshly cut lawn or a complete home remodel.</p>
+                <p>Our team combines years of hands-on experience with a commitment to fair pricing, clean workmanship, and honest communication. We treat your property like it's our own.</p>
+                <ul class="checks">
+                    <li>Licensed and fully insured professionals</li>
+                    <li>Free on-site estimates — no obligation</li>
+                    <li>On-time delivery on every single project</li>
+                    <li>Clear pricing, zero hidden fees</li>
+                    <li>Locally owned &amp; Seattle-based team</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PROCESS ── -->
+<section class="process">
+    <div class="wrap">
+        <div class="sh reveal">
+            <div class="stag">How It Works</div>
+            <h2>From First Call to Finished Project</h2>
+            <p>Getting started is simple. Here's our 4-step process.</p>
+            <div class="bar"></div>
+        </div>
+        <div class="proc-grid">
+            <div class="proc-step reveal delay-1">
+                <div class="proc-num">1</div>
+                <h3>Contact Us</h3>
+                <p>Call, text, WhatsApp, or fill out our online form. We reply within 24 hours — usually much faster.</p>
+            </div>
+            <div class="proc-step reveal delay-2">
+                <div class="proc-num">2</div>
+                <h3>Free Estimate</h3>
+                <p>We visit your property and give you a clear, itemized quote at no cost and zero obligation.</p>
+            </div>
+            <div class="proc-step reveal delay-3">
+                <div class="proc-num">3</div>
+                <h3>We Get to Work</h3>
+                <p>Our team starts on your schedule — professional, clean, and respectful of your space every step of the way.</p>
+            </div>
+            <div class="proc-step reveal delay-4">
+                <div class="proc-num">4</div>
+                <h3>You're 100% Happy</h3>
+                <p>Project complete. We don't consider a job done until you are completely satisfied with the results.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials" id="testimonials">
+    <div class="wrap">
+        <div class="sh reveal">
+            <div class="stag">Client Reviews</div>
+            <h2>What Our Customers Say</h2>
+            <div class="bar"></div>
+        </div>
+        <div class="testi-overview reveal">
+            <div><div class="tov-big">5.0</div><div class="tov-stars">★★★★★</div><div class="tov-sub">Average rating</div></div>
+            <div class="tov-sep"></div>
+            <div><div style="font-size:1.5rem;font-weight:900;">200+</div><div class="tov-sub">Happy clients in Seattle</div></div>
+            <div class="tov-sep"></div>
+            <div><div style="font-size:1.5rem;font-weight:900;">100%</div><div class="tov-sub">Would recommend us</div></div>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card reveal delay-1">
+                <div class="stars">★★★★★</div>
+                <p>"Construction Millan completely transformed our backyard. The team was punctual, professional, and the results were beyond what we imagined. Absolutely love it!"</p>
+                <div class="testi-author">
+                    <div class="testi-av">MR</div>
+                    <div><div class="testi-name">Maria Rodriguez</div><div class="testi-loc">Seattle, WA</div></div>
+                </div>
+            </div>
+            <div class="testi-card reveal delay-2">
+                <div class="stars">★★★★★</div>
+                <p>"We hired them for a full kitchen and bathroom remodel. Excellent communication from start to finish, and they delivered ahead of schedule. Will definitely call again."</p>
+                <div class="testi-author">
+                    <div class="testi-av">JL</div>
+                    <div><div class="testi-name">James L.</div><div class="testi-loc">Bellevue, WA</div></div>
+                </div>
+            </div>
+            <div class="testi-card reveal delay-3">
+                <div class="stars">★★★★★</div>
+                <p>"Best cleaning service I've found in Seattle. Super thorough, very affordable, and they left my home spotless. I've been using them every month since!"</p>
+                <div class="testi-author">
+                    <div class="testi-av">SP</div>
+                    <div><div class="testi-name">Sarah P.</div><div class="testi-loc">Redmond, WA</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+    <div class="wrap">
+        <div class="sh reveal">
+            <div class="stag">Get In Touch</div>
+            <h2>Let's Start Your Project</h2>
+            <p>Free estimates. Fast response. No obligation whatsoever.</p>
+            <div class="bar"></div>
+        </div>
+        <div class="contact-grid">
+            <div class="cinfo-block reveal left">
+                <a href="https://wa.me/14257897958" class="wa-big" target="_blank">
+                    <span class="wa-ico">💬</span>
+                    <div class="wa-big-text">
+                        <small>Fastest response</small>
+                        <strong>Message us on WhatsApp</strong>
+                    </div>
+                </a>
+                <div class="ci-list">
+                    <div class="ci"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone 1</div><a href="tel:+14257897958" class="ci-val">(425) 789-7958</a></div></div>
+                    <div class="ci"><div class="ci-ico">📱</div><div><div class="ci-lbl">Phone 2</div><a href="tel:+19495917608" class="ci-val">(949) 591-7608</a></div></div>
+                    <div class="ci"><div class="ci-ico">✉️</div><div><div class="ci-lbl">Email</div><a href="mailto:Construccionnesolmillanmillan@gmail.com" class="ci-val">Construccionnesolmillanmillan@gmail.com</a></div></div>
+                    <div class="ci"><div class="ci-ico">📍</div><div><div class="ci-lbl">Service Area</div><span class="ci-val">Seattle, WA &amp; Surrounding Areas</span></div></div>
+                </div>
+                <div class="socials">
+                    <a href="https://instagram.com" target="_blank" class="soc ig">📸 Instagram</a>
+                    <a href="https://facebook.com" target="_blank" class="soc fb">👍 Facebook</a>
+                </div>
+            </div>
+            <div class="cform reveal right">
+                <h3>Request a Free Estimate</h3>
+                <div class="fg"><label>Full Name *</label><input type="text" placeholder="Your full name"></div>
+                <div class="fg"><label>Phone Number *</label><input type="tel" placeholder="(xxx) xxx-xxxx"></div>
+                <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+                <div class="fg">
+                    <label>Service Needed *</label>
+                    <select>
+                        <option value="">Select a service...</option>
+                        <option>Landscaping</option>
+                        <option>Fences &amp; Gates</option>
+                        <option>Cleaning</option>
+                        <option>Construction</option>
+                        <option>Interior Remodeling</option>
+                        <option>Exterior Remodeling</option>
+                        <option>Multiple Services</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="fg"><label>Project Details</label><textarea placeholder="Describe your project — location, size, timeline, and any specific requirements..."></textarea></div>
+                <button class="form-btn" onclick="sendForm(event)">Send Request — It's Free →</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="foot-top">
+        <div class="foot-brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="38" height="38" rx="9" fill="url(#lg2)"/>
+                    <path d="M19 8L7 18h4v12h6v-7h4v7h6V18h4L19 8z" fill="white" opacity=".95"/>
+                    <circle cx="26" cy="14" r="4" fill="#4ade80" opacity=".9"/>
+                    <defs><linearGradient id="lg2" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#166534"/><stop offset="1" stop-color="#ea580c"/></linearGradient></defs>
+                </svg>
+                <span class="bn">Construction Millan</span>
+            </div>
+            <p>Professional landscaping, cleaning, construction and remodeling services in Seattle, WA and surrounding areas.</p>
+        </div>
+        <div class="foot-col">
+            <h4>Services</h4>
+            <ul>
+                <li><a href="#services">Landscaping</a></li>
+                <li><a href="#services">Cleaning</a></li>
+                <li><a href="#services">Construction</a></li>
+                <li><a href="#services">Remodeling</a></li>
+            </ul>
+        </div>
+        <div class="foot-col">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="foot-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="tel:+14257897958">(425) 789-7958</a></li>
+                <li><a href="tel:+19495917608">(949) 591-7608</a></li>
+                <li><a href="https://wa.me/14257897958">WhatsApp</a></li>
+                <li><a href="mailto:Construccionnesolmillanmillan@gmail.com">Email Us</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="foot-bottom">
+        <span>© 2025 Construction Millan. All rights reserved. Seattle, WA.</span>
+        <span>Made with ❤️ for the Seattle community</span>
+    </div>
+</footer>
+
+<!-- sticky quote bar -->
+<div class="quote-bar" id="qbar">
+    <p>Ready to transform your space?</p>
+    <a href="#contact">Get a Free Quote →</a>
+    <button class="qb-close" onclick="document.getElementById('qbar').remove()">✕</button>
+</div>
+
+<!-- floating WhatsApp -->
+<a href="https://wa.me/14257897958" class="fwa" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- back to top -->
+<a href="#top" class="btt" id="btt" title="Back to top">↑</a>
+
+<script>
+    /* ── NAV ── */
+    function toggleNav() {
+        const b = document.getElementById('brg');
+        const d = document.getElementById('drawer');
+        b.classList.toggle('open');
+        d.classList.toggle('open');
+    }
+    function closeNav() {
+        document.getElementById('brg').classList.remove('open');
+        document.getElementById('drawer').classList.remove('open');
+    }
+
+    /* ── SCROLL REVEALS ── */
+    const ro = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    /* ── COUNTER ANIMATION ── */
+    function animCount(el) {
+        const target = +el.dataset.count;
+        const dur = 1600;
+        const step = target / (dur / 16);
+        let cur = 0;
+        const t = setInterval(() => {
+            cur = Math.min(cur + step, target);
+            el.textContent = Math.floor(cur) + (el.parentElement.classList.contains('hstat') && target === 100 ? '%' : (target === 200 ? '+' : ''));
+            if (cur >= target) clearInterval(t);
+        }, 16);
+    }
+    const co = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting && e.target.dataset.count) {
+                animCount(e.target);
+                co.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
+
+    /* ── PORTFOLIO FILTER ── */
+    function fp(btn, cat) {
+        document.querySelectorAll('.pt').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        document.querySelectorAll('.port-item').forEach(el => {
+            el.style.display = (cat === 'all' || el.dataset.c === cat) ? '' : 'none';
+        });
+    }
+
+    /* ── LIGHTBOX ── */
+    function openLb(el) {
+        const lb = document.getElementById('lb');
+        const content = document.getElementById('lbContent');
+        const img = el.querySelector('img');
+        const lbl = el.dataset.label || '';
+        const loc = el.dataset.loc || '';
+        if (img) {
+            content.innerHTML = `<div style="text-align:center"><img src="${img.src.replace('w=800','w=1200')}" class="lb-img" alt="${lbl}"><p style="color:rgba(255,255,255,.7);margin-top:.75rem;font-size:.9rem;">${lbl} — ${loc}</p></div>`;
+        } else {
+            content.innerHTML = el.querySelector('.port-ph')?.innerHTML || '';
+        }
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLb(e) {
+        if (!e || e.target === document.getElementById('lb') || e.currentTarget.tagName === 'BUTTON') {
+            document.getElementById('lb').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb({}); });
+
+    /* ── FORM ── */
+    function sendForm(e) {
+        e.preventDefault();
+        const btn = e.target;
+        btn.textContent = '✓ Sent! We\'ll reach out soon.';
+        btn.style.background = '#16a34a';
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.textContent = 'Send Request — It\'s Free →';
+            btn.style.background = '';
+            btn.disabled = false;
+        }, 4000);
+    }
+
+    /* ── SCROLL EFFECTS ── */
+    let qbarShown = false;
+    window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        // header shadow
+        document.getElementById('hdr').classList.toggle('shadow', y > 40);
+        // back to top
+        document.getElementById('btt').classList.toggle('show', y > 400);
+        // sticky quote bar (shows after scrolling past hero)
+        if (y > window.innerHeight && !qbarShown) {
+            document.getElementById('qbar')?.classList.add('show');
+            qbarShown = true;
+        }
+    });
+</script>
+</body>
+</html>
